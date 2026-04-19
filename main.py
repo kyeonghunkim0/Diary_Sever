@@ -73,8 +73,10 @@ def create_diary(diary: DiaryCreate, db: Session = Depends(get_db)):
 
     return {
         "resultCode" : 200, 
-        "message" : "Success", 
-        "data" : new_diary
+        "message" : "Success",
+        "data" : {
+            "diary" : new_diary
+        }
      }
 
 # Retrieve all diaries (GET)
